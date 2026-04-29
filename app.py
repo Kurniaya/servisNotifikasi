@@ -12,11 +12,18 @@ def send_notification():
     id_anggota = data.get('id_anggota')
     pesan = data.get('pesan')
 
+    # Validasi data
+    if not id_anggota or not pesan:
+        return {
+            "success": False,
+            "message": "Data tidak lengkap. Permintaan gagal diproses!"
+        }, 422  
+
     logging.info(f"🔔 [NOTIFIKASI TERKIRIM] Ke User ID {id_anggota}: {pesan}")
 
     return {
         "success": True,
-        "message": "Notifikasi berhasil dicatat di sistem Python."
+        "message": f"Notifikasi peminjaman untuk {id_anggota} berhasil dicatat."
     }, 200
 
 if __name__ == '__main__':
